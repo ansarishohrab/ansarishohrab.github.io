@@ -1,6 +1,5 @@
 import { useContext } from "react";
-import { jsPDF } from "jspdf";
-import html2canvas from "html2canvas";
+import Icon from "../shared/icon/Icon";
 import UIBorderArticle from "../shared/ui-border-article/UIBorderArticle";
 import ProgressList from "./progress-list/ProgressList";
 import TimelineList from "./timeline-list/TimelineList";
@@ -11,6 +10,12 @@ const Resume = () => {
 
   const handleGeneratePDF = async () => {
     if (!profile) return;
+    // Lazy-load the heavy PDF libraries only when the button is clicked,
+    // keeping them out of the initial bundle.
+    const [{ jsPDF }, { default: html2canvas }] = await Promise.all([
+      import("jspdf"),
+      import("html2canvas"),
+    ]);
 
     const contactHtml = profile?.contacts
       ?.map((contact) => `<span>${contact.value}</span>`)
@@ -155,16 +160,17 @@ const Resume = () => {
       const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
       const iframeBody = iframeDoc.body;
       const canvas = await html2canvas(iframeBody, {
-        scale: 2,
+        scale: 1.25,
         useCORS: true,
         backgroundColor: "#f4f7fb",
       });
 
-      const imgData = canvas.toDataURL("image/png");
+      const imgData = canvas.toDataURL("image/jpeg", 0.72);
       const pdf = new jsPDF({
         unit: "pt",
         format: "a4",
         orientation: "portrait",
+        compress: true,
       });
       const pageWidth = pdf.internal.pageSize.getWidth();
       const pageHeight = pdf.internal.pageSize.getHeight();
@@ -173,13 +179,13 @@ const Resume = () => {
       let heightLeft = imgHeight;
       let position = 0;
 
-      pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
+      pdf.addImage(imgData, "JPEG", 0, position, imgWidth, imgHeight);
       heightLeft -= pageHeight;
 
       while (heightLeft > 0) {
         position = heightLeft - imgHeight;
         pdf.addPage();
-        pdf.addImage(imgData, "PNG", 0, position, imgWidth, imgHeight);
+        pdf.addImage(imgData, "JPEG", 0, position, imgWidth, imgHeight);
         heightLeft -= pageHeight;
       }
 
@@ -206,7 +212,7 @@ const Resume = () => {
               className="btn btn-sm btn-primary download-resume"
               style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}
             >
-              <i className="bx bx-download"></i>
+              <Icon name="bx bx-download" />
               Download Resume
             </button>
           )}

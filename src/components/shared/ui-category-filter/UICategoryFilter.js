@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Button } from "react-bootstrap";
 import "./UICategoryFilter.scss";
+import Icon from "../icon/Icon";
 
 const UICategoryFilter = (props) => {
   const { categories, initialSelection, categoryChanged } = props;
@@ -43,7 +44,7 @@ const UICategoryFilter = (props) => {
             {selected?.name || "Select category"}
           </div>
           <div className="select-icon">
-            <i className="bx bx-chevron-down chevron-down"></i>
+            <Icon name="bx bx-chevron-down" className="chevron-down" />
           </div>
         </Button>
 

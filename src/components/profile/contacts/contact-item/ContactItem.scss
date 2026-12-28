@@ -33,13 +33,15 @@
 }
 
 @media (min-width: 1250px) {
-  .contact-info :is(.contact-link) {
-    overflow-wrap: break-word;
-    white-space: normal;
-  }
-
   .contact-info :is(.contact-link, time, address) {
     --fs-7: 14px;
     font-weight: var(--fw-300);
+  }
+
+  /* Keep the email on one line in the narrow desktop sidebar. */
+  .contact-item-container .contact-info a.contact-link {
+    white-space: nowrap;
+    font-size: 12.5px;
+    letter-spacing: -0.2px;
   }
 }

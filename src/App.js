@@ -6,6 +6,7 @@ import About from "./components/about/About";
 import Resume from "./components/resume/Resume";
 import Portfolio from "./components/portfolio/Portfolio";
 import DataContextProvider from "./store/DataContextProvider";
+import NotFound from "./components/not-found/NotFound";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
             <Route path="/about" element={<About />} />
             <Route path="/resume" element={<Resume />} />
             <Route path="/portfolio" element={<Portfolio />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </div>
       </div>

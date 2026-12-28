@@ -1,6 +1,7 @@
 import { useState } from "react";
 import UIImage from "../../shared/ui-image/UIImage";
 import "./PortfolioItem.scss";
+import Icon from "../../shared/icon/Icon";
 
 const PortfolioItem = (props) => {
   const { item } = props;
@@ -18,7 +19,7 @@ const PortfolioItem = (props) => {
           }}
         >
           <div className="project-item-icon-box">
-            <i className="bx bx-door-open"></i>
+            <Icon name="bx bx-door-open" />
           </div>
 
           <UIImage
