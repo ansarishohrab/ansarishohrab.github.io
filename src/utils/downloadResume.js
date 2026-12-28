@@ -1,184 +1,276 @@
-// Generates the resume PDF from a hidden, print-friendly template.
-// jsPDF + html2canvas are lazy-loaded on click so they stay out of the
-// initial bundle, and the page is rendered as a compressed JPEG so the
-// downloaded file stays well under 1 MB.
+// Generates the resume PDF as real, selectable text with jsPDF (lazy-loaded
+// on click so it stays out of the initial bundle).
+//
+// This replaces the old html2canvas screenshot PDF, which produced blurry,
+// non-selectable text, a mostly-blank second page and a skills list that
+// missed React/Angular. The text version is ATS-friendly, has clickable
+// links, fits two well-filled A4 pages and is only a few tens of KB.
+
+const NAVY = [15, 23, 42];
+const BLUE = [29, 78, 216];
+const BODY = [51, 65, 85];
+const MUTED = [100, 116, 139];
+const RULE = [203, 213, 225];
+
+const PAGE = { width: 595.28, height: 841.89, margin: 48 };
+const CONTENT_WIDTH = PAGE.width - PAGE.margin * 2;
+const BOTTOM = PAGE.height - 52;
+
+function splitSentences(text) {
+  return (text || "")
+    .split(/(?<=[.!?])\s+(?=[A-Z])/)
+    .map((sentence) => sentence.trim())
+    .filter(Boolean);
+}
+
+function contactValue(profile, title) {
+  return profile.contacts?.find((contact) => contact.title === title)?.value;
+}
+
+function socialLink(profile, label) {
+  return profile.socials?.find((social) => social.label === label)?.link;
+}
+
+export function createResumePdf(profile, JsPdf) {
+  const pdf = new JsPdf({
+    unit: "pt",
+    format: "a4",
+    orientation: "portrait",
+    compress: true,
+  });
+  pdf.setProperties({
+    title: `${profile.name} — ${profile.title} Resume`,
+    author: profile.name,
+    subject: "Resume",
+    keywords: "Technical Lead, Full Stack Developer, React, Angular, Node.js",
+  });
+
+  let y = PAGE.margin;
+
+  const ensureSpace = (needed) => {
+    if (y + needed > BOTTOM) {
+      pdf.addPage();
+      y = PAGE.margin;
+    }
+  };
+
+  const setText = (size, style, colour) => {
+    pdf.setFont("helvetica", style);
+    pdf.setFontSize(size);
+    pdf.setTextColor(...colour);
+  };
+
+  // Wrapped paragraph; returns nothing, advances y.
+  const paragraph = (text, { size = 11, style = "normal", colour = BODY, leading = 16.5, indent = 0 } = {}) => {
+    setText(size, style, colour);
+    const lines = pdf.splitTextToSize(text, CONTENT_WIDTH - indent);
+    for (const line of lines) {
+      ensureSpace(leading);
+      pdf.text(line, PAGE.margin + indent, y);
+      y += leading;
+    }
+  };
+
+  const bullet = (text) => {
+    setText(11, "normal", BODY);
+    const lines = pdf.splitTextToSize(text, CONTENT_WIDTH - 16);
+    lines.forEach((line, index) => {
+      ensureSpace(16.5);
+      if (index === 0) {
+        setText(11, "bold", BLUE);
+        pdf.text("•", PAGE.margin + 2, y);
+        setText(11, "normal", BODY);
+      }
+      pdf.text(line, PAGE.margin + 16, y);
+      y += 16.5;
+    });
+  };
+
+  const sectionHeading = (title) => {
+    // Keep the heading with at least the first entry below it.
+    ensureSpace(84);
+    y += 10;
+    setText(12, "bold", NAVY);
+    pdf.text(title.toUpperCase(), PAGE.margin, y);
+    y += 7;
+    pdf.setDrawColor(...BLUE);
+    pdf.setLineWidth(2);
+    pdf.line(PAGE.margin, y, PAGE.margin + 34, y);
+    pdf.setDrawColor(...RULE);
+    pdf.setLineWidth(0.75);
+    pdf.line(PAGE.margin + 38, y, PAGE.margin + CONTENT_WIDTH, y);
+    y += 18;
+  };
+
+  // Entry title on the left, timeline right-aligned on the same line.
+  const entryHeading = (title, timeline) => {
+    ensureSpace(30);
+    setText(11.5, "bold", NAVY);
+    const titleLines = pdf.splitTextToSize(title, CONTENT_WIDTH - 150);
+    pdf.text(titleLines[0], PAGE.margin, y);
+    if (timeline) {
+      setText(10, "bold", BLUE);
+      pdf.text(timeline, PAGE.margin + CONTENT_WIDTH, y, { align: "right" });
+    }
+    y += 15;
+    for (const extra of titleLines.slice(1)) {
+      ensureSpace(15);
+      setText(11.5, "bold", NAVY);
+      pdf.text(extra, PAGE.margin, y);
+      y += 15;
+    }
+  };
+
+  // ---- Header -------------------------------------------------------------
+  setText(26, "bold", NAVY);
+  pdf.text(profile.name, PAGE.margin, y + 6);
+  y += 30;
+  setText(13.5, "bold", BLUE);
+  pdf.text(`${profile.title} & Full Stack Developer`, PAGE.margin, y);
+  y += 20;
+
+  // Contact line with clickable links (no birthday — this is a resume).
+  const contactItems = [
+    { label: contactValue(profile, "Location") },
+    { label: contactValue(profile, "Phone"), url: "tel:+919173740370" },
+    {
+      label: contactValue(profile, "Email"),
+      url: `mailto:${contactValue(profile, "Email")}`,
+    },
+    { label: "ansarishohrab.github.io", url: "https://ansarishohrab.github.io/" },
+    { label: "GitHub", url: socialLink(profile, "GitHub") },
+    { label: "LinkedIn", url: socialLink(profile, "LinkedIn") },
+  ].filter((item) => item.label);
+
+  setText(10, "normal", MUTED);
+  let x = PAGE.margin;
+  contactItems.forEach((item, index) => {
+    const separator = index === 0 ? "" : "  |  ";
+    const text = `${separator}${item.label}`;
+    const width = pdf.getTextWidth(text);
+    if (x + width > PAGE.margin + CONTENT_WIDTH) {
+      x = PAGE.margin;
+      y += 15;
+    }
+    if (item.url) {
+      pdf.setTextColor(...BLUE);
+      pdf.textWithLink(text, x, y, { url: item.url });
+      pdf.setTextColor(...MUTED);
+    } else {
+      pdf.text(text, x, y);
+    }
+    x += width;
+  });
+  y += 12;
+  pdf.setDrawColor(...RULE);
+  pdf.setLineWidth(0.75);
+  pdf.line(PAGE.margin, y, PAGE.margin + CONTENT_WIDTH, y);
+  y += 8;
+
+  // ---- Summary ------------------------------------------------------------
+  sectionHeading("Summary");
+  paragraph((profile.presentations || []).join(" "));
+
+  // ---- Experience ---------------------------------------------------------
+  sectionHeading("Professional Experience");
+  const experiences = [...(profile.experiences || [])].sort(
+    (a, b) => b.sortOrder - a.sortOrder,
+  );
+  experiences.forEach((experience, index) => {
+    if (index > 0) y += 8;
+    entryHeading(experience.title, experience.timeline);
+    splitSentences(experience.description).forEach(bullet);
+  });
+
+  // ---- Projects -----------------------------------------------------------
+  sectionHeading("Key Projects");
+  (profile.projects || []).forEach((project, index) => {
+    if (index > 0) y += 8;
+    ensureSpace(42);
+    setText(11.5, "bold", NAVY);
+    pdf.text(project.title, PAGE.margin, y);
+    y += 15;
+    if (project.description) paragraph(project.description);
+    const links = [
+      project.url && { label: project.url.replace(/^https?:\/\//, ""), url: project.url },
+      project.github && { label: "GitHub repository", url: project.github },
+    ].filter(Boolean);
+    if (links.length) {
+      ensureSpace(15);
+      setText(10, "normal", BLUE);
+      let linkX = PAGE.margin;
+      links.forEach((link, linkIndex) => {
+        const text = linkIndex === 0 ? link.label : `  |  ${link.label}`;
+        pdf.textWithLink(text, linkX, y, { url: link.url });
+        linkX += pdf.getTextWidth(text);
+      });
+      y += 15;
+    }
+    if (project.tech?.length) {
+      paragraph(project.tech.join(" · "), { size: 10, colour: MUTED, leading: 14 });
+    }
+  });
+
+  // ---- Skills -------------------------------------------------------------
+  sectionHeading("Technical Skills");
+  (profile.skillGroups || []).forEach((group) => {
+    ensureSpace(15);
+    setText(11, "bold", NAVY);
+    const label = `${group.title}: `;
+    pdf.text(label, PAGE.margin, y);
+    const labelWidth = pdf.getTextWidth(label);
+    setText(11, "normal", BODY);
+    const lines = pdf.splitTextToSize(
+      group.skills.join(", "),
+      CONTENT_WIDTH - labelWidth,
+    );
+    lines.forEach((line, lineIndex) => {
+      if (lineIndex > 0) {
+        ensureSpace(15);
+        y += 15;
+        pdf.text(line, PAGE.margin + labelWidth, y);
+      } else {
+        pdf.text(line, PAGE.margin + labelWidth, y);
+      }
+    });
+    y += 16;
+  });
+
+  // ---- Education ----------------------------------------------------------
+  sectionHeading("Education");
+  (profile.educations || []).forEach((education, index) => {
+    if (index > 0) y += 8;
+    entryHeading(education.title.replace(/\.$/, ""), education.timeline);
+    if (education.description) paragraph(education.description);
+  });
+
+  // ---- Languages ----------------------------------------------------------
+  sectionHeading("Languages");
+  paragraph(
+    (profile.languages || [])
+      .map((language) => `${language.title} (${language.subtext})`)
+      .join("  ·  "),
+  );
+
+  // Page numbers.
+  const pageCount = pdf.getNumberOfPages();
+  for (let page = 1; page <= pageCount; page += 1) {
+    pdf.setPage(page);
+    setText(9, "normal", MUTED);
+    pdf.text(
+      `${profile.name} — page ${page} of ${pageCount}`,
+      PAGE.width / 2,
+      PAGE.height - 30,
+      { align: "center" },
+    );
+  }
+
+  return pdf;
+}
+
 export async function downloadResume(profile) {
   if (!profile) return;
-  const [{ jsPDF }, { default: html2canvas }] = await Promise.all([
-    import("jspdf"),
-    import("html2canvas"),
-  ]);
-
-  const contactHtml = profile.contacts
-    ?.map((contact) => `<span>${contact.value}</span>`)
-    .join("");
-
-  const skillsHtml = profile.technologies
-    ?.slice(0, 15)
-    .map((technology) => `<span class="skill">${technology.title}</span>`)
-    .join("");
-
-  const languagesHtml = profile.languages
-    ?.map((lang) => `<li>${lang.title} – ${lang.subtext}</li>`)
-    .join("");
-
-  const educationHtml = profile.educations
-    ?.map(
-      (education) => `
-        <div class="education-card">
-          <strong>${education.title}</strong>
-          <br>
-          ${education.description || ""}
-          <br>
-          ${education.timeline || ""}
-        </div>
-      `,
-    )
-    .join("");
-
-  const experienceHtml = [...(profile.experiences || [])]
-    .sort((a, b) => b.sortOrder - a.sortOrder)
-    .map(
-      (experience) => `
-        <div class="item">
-          <h4>${experience.title}</h4>
-          <div class="timeline-date">${experience.timeline}</div>
-          <p>${experience.description}</p>
-        </div>
-      `,
-    )
-    .join("");
-
-  const projectsHtml = profile.projects
-    ?.map(
-      (project) => `
-          <div class="education-card">
-            <strong>${project.title}</strong>
-            ${project.description ? `<p>${project.description}</p>` : ""}
-            ${project.url ? `<p><a href="${project.url}" target="_blank" rel="noreferrer">${project.url}</a></p>` : ""}
-          </div>
-        `,
-    )
-    .join("");
-
-  const resumeHtml = `
-    <div class="resume resume-pdf">
-      <style>
-        .resume-pdf *{margin:0;padding:0;box-sizing:border-box;}
-        .resume-pdf{font-family:'Inter','Poppins',sans-serif;background:#eef4fb;color:#1f2937;padding:30px;}
-        .resume-pdf .header{background:linear-gradient(135deg,#0f172a,#1e293b);color:#ffffff;padding:42px 44px 34px;border-radius:30px 30px 0 0;}
-        .resume-pdf .header h1{font-size:38px;font-weight:800;letter-spacing:-0.03em;line-height:1.02;margin-bottom:8px;}
-        .resume-pdf .header h2{color:#93c5fd;font-size:18px;font-weight:500;margin:0;}
-        .resume-pdf .summary{margin-top:20px;max-width:740px;font-size:14px;line-height:1.9;color:#e2e8f0;}
-        .resume-pdf .contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;}
-        .resume-pdf .contact span{display:inline-flex;align-items:center;font-size:12.9px;color:#f8fafc;background:rgba(255,255,255,.14);padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);}
-        .resume-pdf .content{display:grid;grid-template-columns:minmax(280px,320px) 1fr;gap:30px;padding:36px 42px 42px;background:#ffffff;border-radius:0 0 30px 30px;}
-        .resume-pdf .sidebar{background:#f8fafc;padding:28px;border-radius:24px;border:1px solid rgba(15,23,42,0.06);}
-        .resume-pdf .section{margin-bottom:34px;}
-        .resume-pdf .section:last-child{margin-bottom:0;}
-        .resume-pdf .section-title{font-size:14px;font-weight:700;margin-bottom:18px;color:#0f172a;position:relative;text-transform:uppercase;letter-spacing:.08em;}
-        .resume-pdf .section-title::after{content:'';width:52px;height:4px;background:#60a5fa;position:absolute;bottom:-10px;left:0;border-radius:999px;}
-        .resume-pdf .skill-tags{display:flex;flex-wrap:wrap;gap:10px;}
-        .resume-pdf .skill{display:inline-flex;align-items:center;justify-content:center;background:#eff6ff;color:#1d4ed8;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;border:1px solid rgba(59,130,246,.18);}
-        .resume-pdf .languages{list-style:none;padding:0;margin:0;}
-        .resume-pdf .languages li{font-size:14px;line-height:1.8;color:#334155;margin-bottom:10px;}
-        .resume-pdf .education-card{background:#ffffff;padding:18px 20px;border-radius:20px;margin-bottom:14px;border:1px solid rgba(15,23,42,.06);}
-        .resume-pdf .education-card strong{display:block;font-size:15px;color:#0f172a;margin-bottom:8px;}
-        .resume-pdf .education-card p{font-size:14px;line-height:1.75;color:#475569;margin:0;}
-        .resume-pdf .education-card a{color:#2563eb;text-decoration:none;word-break:break-word;}
-        .resume-pdf .timeline{position:relative;padding-left:24px;}
-        .resume-pdf .timeline::before{content:'';position:absolute;left:10px;top:0;bottom:0;width:2px;background:linear-gradient(180deg, rgba(96,165,250,0.95) 0%, rgba(96,165,250,0.16) 100%);border-radius:999px;}
-        .resume-pdf .item{position:relative;margin-bottom:30px;padding-left:20px;}
-        .resume-pdf .item h4{color:#0f172a;font-size:15px;font-weight:700;margin-bottom:7px;}
-        .resume-pdf .timeline-date{color:#64748b;font-size:13px;margin-bottom:10px;}
-        .resume-pdf .item p{font-size:14px;line-height:1.85;color:#475569;margin:0;}
-        .resume-pdf .footer{text-align:center;padding:18px 0 4px;color:#64748b;font-size:12px;}
-      </style>
-      <div class="header">
-        <h1>${profile.name}</h1>
-        <h2>${profile.title}</h2>
-        <div class="summary">${profile.presentations?.[0] || ""}</div>
-        <div class="contact">${contactHtml}</div>
-      </div>
-      <div class="content">
-        <aside class="sidebar">
-          <div class="section">
-            <div class="section-title">Technical Skills</div>
-            <div class="skill-tags">${skillsHtml}</div>
-          </div>
-          <div class="section">
-            <div class="section-title">Languages</div>
-            <ul class="languages">${languagesHtml}</ul>
-          </div>
-          <div class="section">
-            <div class="section-title">Education</div>
-            ${educationHtml}
-          </div>
-        </aside>
-        <main class="main">
-          <div class="section">
-            <div class="section-title">Professional Experience</div>
-            <div class="timeline">${experienceHtml}</div>
-          </div>
-          <div class="section">
-            <div class="section-title">Key Projects</div>
-            ${projectsHtml}
-          </div>
-        </main>
-      </div>
-      <div class="footer">© ${new Date().getFullYear()} ${profile.name}</div>
-    </div>
-  `;
-
-  const iframe = document.createElement("iframe");
-  iframe.style.position = "fixed";
-  iframe.style.left = "-9999px";
-  iframe.style.top = "0";
-  iframe.style.width = "1200px";
-  iframe.style.height = "1600px";
-  iframe.style.opacity = "0";
-  iframe.style.pointerEvents = "none";
-  iframe.setAttribute("aria-hidden", "true");
-  iframe.srcdoc = `<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body>${resumeHtml}</body></html>`;
-  document.body.appendChild(iframe);
-
-  try {
-    await new Promise((resolve) => {
-      iframe.onload = resolve;
-    });
-
-    const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
-    const canvas = await html2canvas(iframeDoc.body, {
-      scale: 1.25,
-      useCORS: true,
-      backgroundColor: "#f4f7fb",
-    });
-
-    const imgData = canvas.toDataURL("image/jpeg", 0.72);
-    const pdf = new jsPDF({
-      unit: "pt",
-      format: "a4",
-      orientation: "portrait",
-      compress: true,
-    });
-    const pageWidth = pdf.internal.pageSize.getWidth();
-    const pageHeight = pdf.internal.pageSize.getHeight();
-    const imgHeight = (canvas.height * pageWidth) / canvas.width;
-    let heightLeft = imgHeight;
-    let position = 0;
-
-    pdf.addImage(imgData, "JPEG", 0, position, pageWidth, imgHeight);
-    heightLeft -= pageHeight;
-
-    while (heightLeft > 0) {
-      position = heightLeft - imgHeight;
-      pdf.addPage();
-      pdf.addImage(imgData, "JPEG", 0, position, pageWidth, imgHeight);
-      heightLeft -= pageHeight;
-    }
-
-    pdf.save(`${profile.name?.replace(/\s+/g, "_") || "resume"}.pdf`);
-  } finally {
-    document.body.removeChild(iframe);
-  }
+  const { jsPDF } = await import("jspdf");
+  const pdf = createResumePdf(profile, jsPDF);
+  pdf.save(`${profile.name?.replace(/\s+/g, "_") || "resume"}.pdf`);
 }
