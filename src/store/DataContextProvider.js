@@ -32,9 +32,9 @@ const frontendTechnologies = [
   "SCSS",
   "TypeScript",
 ];
-const backendTechnologies = ["Node.js", "Express"];
+const backendTechnologies = ["Node.js", "Express", "Prisma"];
 const databases = ["MongoDB", "MySQL", "PostgreSQL"];
-const testingTechnologies = ["Jasmine", "Karma", "SonarQube", "Prisma", "Checkmarx", "Black Duck", "Trivy", "Semgrep"];
+const testingTechnologies = ["Jasmine", "Karma", "SonarQube", "Checkmarx", "Black Duck", "Trivy", "Semgrep"];
 
 export const DataContext = createContext({
   profile: {},
@@ -160,6 +160,22 @@ const DataContextProvider = ({ children }) => {
       ],
       projects: [
         {
+          image: "images/portfolios/roomchart.svg",
+          title: "Roomchart — Hotel Management for Small Hotels",
+          category: "React · Express · PostgreSQL · Firebase",
+          description:
+            "Every room, at a glance: rooms, bookings, check-in/out and cleaning status for small hotels.",
+          url: "https://hotel-management-frontend-x1mk.onrender.com",
+        },
+        {
+          image: "images/portfolios/expense-tracker.svg",
+          title: "Expense Tracker — Simple Monthly Spending",
+          category: "React · TypeScript · Firebase",
+          description:
+            "Track daily expenses with a simple month total, last-month comparison, search and CSV export.",
+          url: "https://ansarishohrab.github.io/Expense-Tracker/",
+        },
+        {
           image: "images/portfolios/adarsh member.png",
           title:
             "Hybrid Mobile Banking Application for a Leading Credit Cooperative Society.",
@@ -204,14 +220,17 @@ const DataContextProvider = ({ children }) => {
       socials: [
         {
           icon: "bx bxl-instagram",
+          label: "Instagram",
           link: "https://www.instagram.com/sohrab_alam_ansari/",
         },
         {
           icon: "bx bxl-github",
+          label: "GitHub",
           link: "https://github.com/ansarishohrab",
         },
         {
           icon: "bx bxl-linkedin",
+          label: "LinkedIn",
           link: "https://www.linkedin.com/in/sohrab-alam-ansari/",
         },
       ],
@@ -320,8 +339,12 @@ const DataContextProvider = ({ children }) => {
           title: "Angular",
         },
         {
-          image: "images/technologies/icons_color_css.svg",
+          image: "images/technologies/icons_color_scss.svg",
           title: "SCSS",
+        },
+        {
+          image: "images/technologies/icons_color_postgresql.svg",
+          title: "PostgreSQL",
         },
         {
           image: "images/technologies/react_js_icon.svg",

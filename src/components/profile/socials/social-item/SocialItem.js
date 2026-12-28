@@ -1,3 +1,4 @@
+import Icon from "../../../shared/icon/Icon";
 import "./SocialItem.scss";
 const SocialItem = (props) => {
   const { item } = props;
@@ -8,8 +9,10 @@ const SocialItem = (props) => {
         target="_blank"
         className="social-link"
         rel="noreferrer"
+        aria-label={item.label || "Social link"}
+        title={item.label || undefined}
       >
-        <i className={`ui-icon ${item.icon}`}></i>
+        <Icon name={item.icon} className="ui-icon" />
       </a>
     </div>
   );

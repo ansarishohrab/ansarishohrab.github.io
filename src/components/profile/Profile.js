@@ -3,6 +3,7 @@ import UIImage from "../shared/ui-image/UIImage";
 import "./Profile.scss";
 import { useContext, useEffect, useState } from "react";
 import Contacts from "./contacts/Contacts";
+import Icon from "../shared/icon/Icon";
 import Socials from "./socials/Socials";
 import { DataContext } from "../../store/DataContextProvider";
 
@@ -53,7 +54,7 @@ const Profile = () => {
 
         <Button className="info_more-btn" onClick={toggleProfile}>
           <span>Show Contacts</span>
-          <i className="bx bx-chevron-down chevron-down"></i>
+          <Icon name="bx bx-chevron-down" className="chevron-down" />
         </Button>
       </div>
 
