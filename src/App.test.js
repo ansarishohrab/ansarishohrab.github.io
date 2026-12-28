@@ -21,6 +21,7 @@ jest.mock(
     Navigate: ({ to }) => React.createElement("div", null, `redirect:${to}`),
     Link: ({ to, children, className }) =>
       React.createElement("a", { href: to, className }, children),
+    useLocation: () => ({ pathname: React.useContext(Ctx), hash: "" }),
     NavLink: ({ to, children, className }) =>
       React.createElement(
         "a",
@@ -59,31 +60,47 @@ async function renderAt(path) {
   };
 }
 
-test("about page renders name and new projects data loads", async () => {
-  const { container, cleanup } = await renderAt("/about");
+test("single page renders hero, sections and social labels", async () => {
+  const { container, cleanup } = await renderAt("/");
   expect(container.textContent).toContain("Sohrab Alam Ansari");
-  expect(container.textContent).toContain("About Me");
+  expect(container.textContent).toContain("Technical Lead & Full Stack Developer");
+  expect(container.textContent).toContain("Open to new opportunities");
+  for (const id of ["about", "projects", "experience", "skills", "contact"]) {
+    expect(container.querySelector(`#${id}`)).not.toBeNull();
+  }
   const labels = [...container.querySelectorAll("a[aria-label]")].map((a) =>
     a.getAttribute("aria-label")
   );
   expect(labels).toEqual(expect.arrayContaining(["Instagram", "GitHub", "LinkedIn"]));
+  // No progress bars in the redesign.
+  expect(container.querySelector("progress")).toBeNull();
   await cleanup();
 });
 
-test("resume route renders with download button", async () => {
+test("resume deep link renders experience with download button", async () => {
   const { container, cleanup } = await renderAt("/resume");
   expect(container.textContent).toContain("Download Resume");
   expect(container.textContent).toContain("Experience");
+  expect(container.textContent).toContain("Education");
   await cleanup();
 });
 
-test("portfolio route lists Roomchart and Expense Tracker first", async () => {
+test("portfolio deep link lists Roomchart and Expense Tracker first", async () => {
   const { container, cleanup } = await renderAt("/portfolio");
   const titles = [...container.querySelectorAll(".project-title")].map(
     (el) => el.textContent
   );
   expect(titles[0]).toMatch(/Roomchart/);
   expect(titles[1]).toMatch(/Expense Tracker/);
+  expect(titles).toHaveLength(5);
+  await cleanup();
+});
+
+test("contact form has name, email and message fields", async () => {
+  const { container, cleanup } = await renderAt("/about");
+  expect(container.querySelector("#contact-name")).not.toBeNull();
+  expect(container.querySelector("#contact-email")).not.toBeNull();
+  expect(container.querySelector("#contact-message")).not.toBeNull();
   await cleanup();
 });
 

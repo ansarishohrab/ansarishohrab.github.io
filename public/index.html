@@ -18,9 +18,24 @@
     <meta name="twitter:title" content="Sohrab Alam Ansari — Technical Lead & Full Stack Developer" />
     <meta name="twitter:description" content="Full Stack Developer in Ahmedabad. React, Angular, Node.js, PostgreSQL. Resume and projects inside." />
     <meta name="twitter:image" content="https://ansarishohrab.github.io/images/My%20Profile.jpeg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
     <title>Sohrab Alam Ansari — Technical Lead & Full Stack Developer</title>
+    <script>
+      // Apply the saved theme (or the system preference) before first paint.
+      (function () {
+        try {
+          var saved = window.localStorage.getItem("portfolio-theme");
+          var theme = saved || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
     <script>
       // Restore the clean URL saved by 404.html (GitHub Pages SPA deep links).
       (function (l) {
