@@ -4,7 +4,6 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "html2canvas": "^1.4.1",
     "jspdf": "^4.2.1",
     "react": "^19.0.0",
     "react-bootstrap": "^2.10.9",
@@ -21,7 +20,8 @@
     "eject": "react-scripts eject",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build -r https://x-access-token:${GITHUB_TOKEN}@github.com/ansarishohrab/ansarishohrab.github.io.git",
-    "lint": "eslint src --ext .js"
+    "lint": "eslint src --ext .js",
+    "postbuild": "node scripts/generate-icons.js"
   },
   "eslintConfig": {
     "extends": [
