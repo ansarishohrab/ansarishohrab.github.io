@@ -4,9 +4,11 @@ Personal portfolio of **Sohrab Alam Ansari**, Technical Lead & Full Stack
 Developer (Ahmedabad, India). Live at
 [ansarishohrab.github.io](https://ansarishohrab.github.io/).
 
-Pages: **About** (services, soft skills, technologies, contact form),
-**Resume** (experience, education, skills, downloadable PDF) and
-**Portfolio** (projects including Roomchart and Expense Tracker).
+Modern single-page design: hero with stats and CTAs, About, Projects
+(including Roomchart and Expense Tracker), Experience timeline, grouped
+Skills, and a contact form — with a light/dark theme toggle. Legacy URLs
+`/about`, `/resume` and `/portfolio` still work and scroll to the matching
+section.
 
 ## Tech stack
 

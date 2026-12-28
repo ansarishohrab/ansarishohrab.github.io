@@ -49,6 +49,8 @@ const DataContextProvider = ({ children }) => {
     const databaseList = databases.join(", ");
     const testingList = testingTechnologies.join(", ");
     setProfile({
+      experienceYears: Math.max(0, new Date().getFullYear() - 2017 - (new Date().getMonth() < 0 ? 1 : 0)),
+      experienceDuration,
       name: "Sohrab Alam Ansari",
       title: "Technical Lead",
       presentations: [
@@ -126,7 +128,7 @@ const DataContextProvider = ({ children }) => {
         {
           title: "Jr. Software Engineer at Streebo Solutions Pvt. Ltd.",
           description:
-            `Designed and developed web applications for diverse industries, delivering clean, reusable code. Ensured seamless deployment pipelines using Git and CI/CD practices. Participated in reqular sprint planning and retrospectives as part of the Agile development process.`,
+            `Designed and developed web applications for diverse industries, delivering clean, reusable code. Ensured seamless deployment pipelines using Git and CI/CD practices. Participated in regular sprint planning and retrospectives as part of the Agile development process.`,
           timeline: "July 2017 - September 2020",
           sortOrder: 1,
         },
@@ -166,6 +168,8 @@ const DataContextProvider = ({ children }) => {
           description:
             "Every room, at a glance: rooms, bookings, check-in/out and cleaning status for small hotels.",
           url: "https://hotel-management-frontend-x1mk.onrender.com",
+          github: "https://github.com/ansarishohrab/hotel-management",
+          tech: ["React", "Express", "PostgreSQL", "Firebase"],
         },
         {
           image: "images/portfolios/expense-tracker.svg",
@@ -174,22 +178,33 @@ const DataContextProvider = ({ children }) => {
           description:
             "Track daily expenses with a simple month total, last-month comparison, search and CSV export.",
           url: "https://ansarishohrab.github.io/Expense-Tracker/",
+          github: "https://github.com/ansarishohrab/Expense-Tracker",
+          tech: ["React", "TypeScript", "Firebase"],
         },
         {
-          image: "images/portfolios/adarsh member.png",
-          title:
-            "Hybrid Mobile Banking Application for a Leading Credit Cooperative Society.",
+          image: "images/portfolios/adarsh-banking.svg",
+          title: "Hybrid Mobile Banking Application",
+          category: "Hybrid mobile app",
+          description:
+            "Hybrid mobile banking application for a leading credit cooperative society.",
+          tech: ["Hybrid mobile"],
           url: "https://adarsh-credit-co-operative-society.en.aptoide.com/app",
         },
         {
-          image: "images/portfolios/salesmate.webp",
-          title: "Salesmate CRM for Rapidops Inc.",
+          image: "images/portfolios/salesmate.svg",
+          title: "Salesmate CRM",
+          category: "CRM",
+          description: "Salesmate CRM for Rapidops Inc.",
+          tech: ["CRM"],
           url: "https://www.salesmate.io/",
         },
         {
-          image: "images/portfolios/adarsh advisor.png",
-          title:
-            "Advisor-Facing Mobile Applications for a Credit Cooperative Society",
+          image: "images/portfolios/adarsh-advisor.svg",
+          title: "Advisor-Facing Mobile Applications",
+          category: "Mobile app",
+          description:
+            "Advisor-facing mobile applications for a credit cooperative society.",
+          tech: ["Mobile app"],
           url: "https://adarsh-advisor.en.aptoide.com/app",
         },
       ],
@@ -206,7 +221,7 @@ const DataContextProvider = ({ children }) => {
         },
         {
           image: "images/services/icons_quality.svg",
-          title: "Testing And Quality Assurance",
+          title: "Testing and quality assurance",
           description:
             `Proficient in employing testing frameworks such as ${testingList} to ensure code quality and reliability through comprehensive unit and integration testing.`,
         },
@@ -276,6 +291,15 @@ const DataContextProvider = ({ children }) => {
           value: "50%",
           subtext: "Basic",
         }
+      ],
+      skillGroups: [
+        { title: "Frontend", skills: frontendTechnologies },
+        { title: "Backend", skills: [...backendTechnologies, "Socket.IO", "REST APIs"] },
+        { title: "Database", skills: databases },
+        {
+          title: "DevOps and testing",
+          skills: ["Git", "GitHub", "GitLab", "Bitbucket", "Jira", ...testingTechnologies],
+        },
       ],
       technologies: [
         {
