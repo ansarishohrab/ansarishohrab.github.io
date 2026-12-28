@@ -59,7 +59,7 @@ const DataContextProvider = ({ children }) => {
         `Experienced in working with databases (${databaseList}) and implementing RESTful APIs.`,
         "Skilled in DevOps practices using CI/CD tools. Adept at problem-solving and collaborating with cross-functional teams to deliver high-quality software solutions.",
       ],
-      avatar: "images/My Profile.jpeg",
+      avatar: "/images/My Profile.jpeg",
       contacts: [
         {
           icon: "bx bx-current-location",
@@ -162,7 +162,7 @@ const DataContextProvider = ({ children }) => {
       ],
       projects: [
         {
-          image: "images/portfolios/roomchart.svg",
+          image: "/images/portfolios/roomchart.svg",
           title: "Roomchart — Hotel Management for Small Hotels",
           category: "React · Express · PostgreSQL · Firebase",
           description:
@@ -172,7 +172,7 @@ const DataContextProvider = ({ children }) => {
           tech: ["React", "Express", "PostgreSQL", "Firebase"],
         },
         {
-          image: "images/portfolios/expense-tracker.svg",
+          image: "/images/portfolios/expense-tracker.svg",
           title: "Expense Tracker — Simple Monthly Spending",
           category: "React · TypeScript · Firebase",
           description:
@@ -182,7 +182,7 @@ const DataContextProvider = ({ children }) => {
           tech: ["React", "TypeScript", "Firebase"],
         },
         {
-          image: "images/portfolios/adarsh-banking.svg",
+          image: "/images/portfolios/adarsh-banking.svg",
           title: "Hybrid Mobile Banking Application",
           category: "Hybrid mobile app",
           description:
@@ -191,7 +191,7 @@ const DataContextProvider = ({ children }) => {
           url: "https://adarsh-credit-co-operative-society.en.aptoide.com/app",
         },
         {
-          image: "images/portfolios/salesmate.svg",
+          image: "/images/portfolios/salesmate.svg",
           title: "Salesmate CRM",
           category: "CRM",
           description: "Salesmate CRM for Rapidops Inc.",
@@ -199,7 +199,7 @@ const DataContextProvider = ({ children }) => {
           url: "https://www.salesmate.io/",
         },
         {
-          image: "images/portfolios/adarsh-advisor.svg",
+          image: "/images/portfolios/adarsh-advisor.svg",
           title: "Advisor-Facing Mobile Applications",
           category: "Mobile app",
           description:
@@ -210,23 +210,23 @@ const DataContextProvider = ({ children }) => {
       ],
       services: [
         {
-          image: "images/services/icons_laptop-code.svg",
+          image: "/images/services/icons_laptop-code.svg",
           title: "Frontend Engineering",
           description: `Frontend Engineering Expert in crafting dynamic and responsive web interfaces using ${frontendList}. Adept at creating intuitive user experiences and ensuring cross-browser compatibility.`,
         },
         {
-          image: "images/services/icons_nodejs.svg",
+          image: "/images/services/icons_nodejs.svg",
           title: "Backend Engineering",
           description: `Specializes in developing scalable server-side solutions with ${backendList}. Proficient in using JavaScript, TypeScript, and Socket.io to build robust backend services and real-time applications.`,
         },
         {
-          image: "images/services/icons_quality.svg",
+          image: "/images/services/icons_quality.svg",
           title: "Testing and quality assurance",
           description:
             `Proficient in employing testing frameworks such as ${testingList} to ensure code quality and reliability through comprehensive unit and integration testing.`,
         },
         {
-          image: "images/services/icons_database.svg",
+          image: "/images/services/icons_database.svg",
           title: "Database Solutions",
           description:
             `Skilled in managing and optimizing databases including ${databaseList}. Expertise in designing efficient data models and ensuring reliable data storage and retrieval.`,
@@ -251,25 +251,25 @@ const DataContextProvider = ({ children }) => {
       ],
       softSkills: [
         {
-          image: "images/skills/icons_gear.svg",
+          image: "/images/skills/icons_gear.svg",
           title: "Problem Solving",
           description:
             "I am creative and efficient in identifying and solving technical problems.",
         },
         {
-          image: "images/skills/icons_bolt.svg",
+          image: "/images/skills/icons_bolt.svg",
           title: "Fast Learner",
           description:
             "I have the ability to quickly acquire new knowledge and adapt to changing technological environments.",
         },
         {
-          image: "images/skills/icons_comment.svg",
+          image: "/images/skills/icons_comment.svg",
           title: "Effective Communication",
           description:
             "I have the skill to convey ideas clearly and concisely, both technically and non-technically.",
         },
         {
-          image: "images/skills/icons_user.svg",
+          image: "/images/skills/icons_user.svg",
           title: "Teamwork",
           description:
             "I collaborate effectively in multidisciplinary projects and communicate clearly with team members.",
@@ -303,111 +303,111 @@ const DataContextProvider = ({ children }) => {
       ],
       technologies: [
         {
-          image: "images/technologies/icons_color_jasmine.svg",
+          image: "/images/technologies/icons_color_jasmine.svg",
           title: "Jasmine",
         },
         {
-          image: "images/technologies/icons_color_javascript.svg",
+          image: "/images/technologies/icons_color_javascript.svg",
           title: "JavaScript",
         },
         {
-          image: "images/technologies/icons_color_karma.svg",
+          image: "/images/technologies/icons_color_karma.svg",
           title: "Karma",
         },
         {
-          image: "images/technologies/icons_color_git.svg",
+          image: "/images/technologies/icons_color_git.svg",
           title: "Git",
         },
         {
-          image: "images/technologies/icons_color_mongodb.svg",
+          image: "/images/technologies/icons_color_mongodb.svg",
           title: "MongoDB",
         },
         {
-          image: "images/technologies/icons_color_github.svg",
+          image: "/images/technologies/icons_color_github.svg",
           title: "GitHub",
         },
         {
-          image: "images/technologies/icons_color_mysql.svg",
+          image: "/images/technologies/icons_color_mysql.svg",
           title: "MySQL",
         },
         {
-          image: "images/technologies/icons_color_expressjs.svg",
+          image: "/images/technologies/icons_color_expressjs.svg",
           title: "Express.Js",
         },
         {
-          image: "images/technologies/icons_color_nodejs.svg",
+          image: "/images/technologies/icons_color_nodejs.svg",
           title: "Node.Js",
         },
         {
-          image: "images/technologies/icons_color_css.svg",
+          image: "/images/technologies/icons_color_css.svg",
           title: "CSS",
         },
         {
-          image: "images/technologies/icons_color_typescript.svg",
+          image: "/images/technologies/icons_color_typescript.svg",
           title: "TypeScript",
         },
         {
-          image: "images/technologies/icons_color_bitbucket.svg",
+          image: "/images/technologies/icons_color_bitbucket.svg",
           title: "Bitbucket",
         },
         {
-          image: "images/technologies/icons_color_jira.svg",
+          image: "/images/technologies/icons_color_jira.svg",
           title: "Jira",
         },
         {
-          image: "images/technologies/icons_color_socketio.svg",
+          image: "/images/technologies/icons_color_socketio.svg",
           title: "Socket.Io",
         },
         {
-          image: "images/technologies/icons_color_angular.svg",
+          image: "/images/technologies/icons_color_angular.svg",
           title: "Angular",
         },
         {
-          image: "images/technologies/icons_color_scss.svg",
+          image: "/images/technologies/icons_color_scss.svg",
           title: "SCSS",
         },
         {
-          image: "images/technologies/icons_color_postgresql.svg",
+          image: "/images/technologies/icons_color_postgresql.svg",
           title: "PostgreSQL",
         },
         {
-          image: "images/technologies/react_js_icon.svg",
+          image: "/images/technologies/react_js_icon.svg",
           title: "ReactJS",
         },
         {
-          image: "images/technologies/icons_color_html.svg",
+          image: "/images/technologies/icons_color_html.svg",
           title: "HTML",
         },
         {
-          image: "images/technologies/icons_color_gitlab.svg",
+          image: "/images/technologies/icons_color_gitlab.svg",
           title: "GitLab",
         },
         {
-          image: "images/technologies/icons_color_rxjs.svg",
+          image: "/images/technologies/icons_color_rxjs.svg",
           title: "RxJS",
         },
         {
-          image: "images/technologies/icons_color_sonarqube.svg",
+          image: "/images/technologies/icons_color_sonarqube.svg",
           title: "SonarQube",
         },
         {
-          image: "images/technologies/icons_color_prisma.svg",
+          image: "/images/technologies/icons_color_prisma.svg",
           title: "Prisma", 
         },
         {
-          image: "images/technologies/icons_color_checkmarx.svg",
+          image: "/images/technologies/icons_color_checkmarx.svg",
           title: "Checkmarx", 
         },
         {
-          image: "images/technologies/icons_color_blackduck.svg",
+          image: "/images/technologies/icons_color_blackduck.svg",
           title: "Black Duck", 
         },
         {
-          image: "images/technologies/icons_color_trivy.svg",
+          image: "/images/technologies/icons_color_trivy.svg",
           title: "Trivy", 
         },
         {
-          image: "images/technologies/icons_color_semgrep.svg",
+          image: "/images/technologies/icons_color_semgrep.svg",
           title: "Semgrep", 
         }
       ],

@@ -580,7 +580,7 @@ function SinglePage() {
   useEffect(() => {
     if (!profile) return;
     const section =
-      SECTION_FOR_PATH[location.pathname] ||
+      SECTION_FOR_PATH[location.pathname.replace(/\/+$/, "") || "/"] ||
       (location.hash ? location.hash.slice(1) : null);
     if (section) {
       const timer = window.setTimeout(() => scrollToSection(section), 60);

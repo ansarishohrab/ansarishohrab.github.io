@@ -5,7 +5,7 @@ const UILoader = (props) => {
     <div className="ui-loader-container">
       <img
         alt=""
-        src="images/loader/ripples.svg"
+        src="/images/loader/ripples.svg"
         style={{ width, height, padding }}
       />
     </div>
