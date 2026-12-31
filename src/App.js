@@ -16,6 +16,7 @@ const SECTION_FOR_PATH = {
 const NAV_LINKS = [
   { label: "About", section: "about" },
   { label: "Projects", section: "projects" },
+  { label: "YouTube", section: "youtube" },
   { label: "Experience", section: "experience" },
   { label: "Skills", section: "skills" },
   { label: "Contact", section: "contact" },
@@ -328,6 +329,44 @@ function Projects({ profile }) {
   );
 }
 
+const YOUTUBE_CHANNELS = [
+  { name: "Roz 1 Minute", handle: "@Roz1MinuteDaily", url: "https://www.youtube.com/@Roz1MinuteDaily", description: "Daily 1-minute Hindi current-affairs Shorts with clean animated explainers." },
+  { name: "Paisa 1 Minute", handle: "@Paisa1Minute", url: "https://www.youtube.com/@Paisa1Minute", description: "Daily money-basics Shorts in Hindi — saving, safety and simple finance, education only." },
+  { name: "Current Affairs 1 Minute Daily", handle: "@CurrentAffairs1MinuteDaily", url: "https://www.youtube.com/@CurrentAffairs1MinuteDaily", description: "Daily 1-minute animated summaries of the day's big current-affairs topics." },
+  { name: "Science 8 Minute", handle: "@Science8Minute", url: "https://www.youtube.com/@Science8Minute", description: "Hindi science and space explainers for students, with small animation clips." },
+];
+
+function YouTubeChannels() {
+  return (
+    <section className="section" id="youtube">
+      <div className="container">
+        <SectionHeading eyebrow="YouTube" title="YouTube Channels">
+          I also run four Hindi YouTube channels — daily Shorts and science
+          explainers, made with an AI-assisted animation pipeline.
+        </SectionHeading>
+        <ul className="card-grid projects-grid">
+          {YOUTUBE_CHANNELS.map((channel) => (
+            <li key={channel.handle} className="card project-card">
+              <div className="project-body">
+                <h3 className="project-title">{channel.name}</h3>
+                <p>{channel.description}</p>
+                <ul className="chip-row" aria-label="Channel handle">
+                  <li className="chip">{channel.handle}</li>
+                </ul>
+                <div className="project-links">
+                  <a href={channel.url} target="_blank" rel="noreferrer">
+                    Watch on YouTube <Icon name="bx bx-external" />
+                  </a>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 function Timeline({ items, labelledBy }) {
   return (
     <ol className="timeline" aria-labelledby={labelledBy}>
@@ -620,6 +659,7 @@ function SinglePage() {
         <Hero profile={profile} onDownload={onDownload} />
         <About profile={profile} />
         <Projects profile={profile} />
+        <YouTubeChannels />
         <Experience profile={profile} onDownload={onDownload} />
         <Skills profile={profile} />
         <Contact profile={profile} />
