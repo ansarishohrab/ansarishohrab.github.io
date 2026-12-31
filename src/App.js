@@ -330,10 +330,10 @@ function Projects({ profile }) {
 }
 
 const YOUTUBE_CHANNELS = [
-  { name: "Roz 1 Minute", handle: "@Roz1MinuteDaily", url: "https://www.youtube.com/@Roz1MinuteDaily", description: "Daily 1-minute Hindi current-affairs Shorts with clean animated explainers." },
-  { name: "Paisa 1 Minute", handle: "@Paisa1Minute", url: "https://www.youtube.com/@Paisa1Minute", description: "Daily money-basics Shorts in Hindi — saving, safety and simple finance, education only." },
-  { name: "Current Affairs 1 Minute Daily", handle: "@CurrentAffairs1MinuteDaily", url: "https://www.youtube.com/@CurrentAffairs1MinuteDaily", description: "Daily 1-minute animated summaries of the day's big current-affairs topics." },
-  { name: "Science 8 Minute", handle: "@Science8Minute", url: "https://www.youtube.com/@Science8Minute", description: "Hindi science and space explainers for students, with small animation clips." },
+  { name: "Roz 1 Minute", handle: "@Roz1MinuteDaily", url: "https://www.youtube.com/@Roz1MinuteDaily", banner: "/images/youtube/roz-1-minute.jpg", description: "Daily 1-minute Hindi current-affairs Shorts with clean animated explainers." },
+  { name: "Paisa 1 Minute", handle: "@Paisa1Minute", url: "https://www.youtube.com/@Paisa1Minute", banner: "/images/youtube/paisa-1-minute.jpg", description: "Daily money-basics Shorts in Hindi — saving, safety and simple finance, education only." },
+  { name: "Current Affairs 1 Minute Daily", handle: "@CurrentAffairs1MinuteDaily", url: "https://www.youtube.com/@CurrentAffairs1MinuteDaily", banner: "/images/youtube/current-affairs-1-minute-daily.jpg", description: "Daily 1-minute animated summaries of the day's big current-affairs topics." },
+  { name: "Science 8 Minute", handle: "@Science8Minute", url: "https://www.youtube.com/@Science8Minute", banner: "/images/youtube/science-8-minute.jpg", description: "Hindi science and space explainers for students, with small animation clips." },
 ];
 
 function YouTubeChannels() {
@@ -347,6 +347,21 @@ function YouTubeChannels() {
         <ul className="card-grid projects-grid">
           {YOUTUBE_CHANNELS.map((channel) => (
             <li key={channel.handle} className="card project-card">
+              <a
+                href={channel.url}
+                target="_blank"
+                rel="noreferrer"
+                className="project-thumb youtube-thumb"
+                aria-label={`Open ${channel.name} on YouTube (opens in a new tab)`}
+              >
+                <img
+                  src={channel.banner}
+                  alt={`${channel.name} YouTube channel banner`}
+                  width="960"
+                  height="540"
+                  loading="lazy"
+                />
+              </a>
               <div className="project-body">
                 <h3 className="project-title">{channel.name}</h3>
                 <p>{channel.description}</p>

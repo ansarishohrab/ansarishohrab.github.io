@@ -21,7 +21,7 @@
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build -r https://x-access-token:${GITHUB_TOKEN}@github.com/ansarishohrab/ansarishohrab.github.io.git",
     "lint": "eslint src --ext .js",
-    "postbuild": "node scripts/generate-icons.js && node scripts/generate-og-image.js && node scripts/generate-route-pages.js"
+    "postbuild": "node scripts/generate-icons.js && node scripts/generate-og-image.js && node scripts/generate-route-pages.js && node scripts/generate-youtube-banners.js"
   },
   "eslintConfig": {
     "extends": [
